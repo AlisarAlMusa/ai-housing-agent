@@ -1,6 +1,7 @@
 import json
 from app.services.llm_client import client
-from app.prompts import PROMPT_V1, PROMPT_V2, PROMPT_V3
+from app.prompts import PROMPT_V1, PROMPT_V2, PROMPT_V3, STAGE2_PROMPT
+from app.config import MODEL_STATS
 
 MODEL = "arcee-ai/trinity-large-preview:free"
 
@@ -38,3 +39,21 @@ def extract_features(user_text: str, version: str = "v1"):
         "features": features,
         "missing_fields": missing_fields
     }
+
+
+def interpret_prediction(features: dict, prediction: float):
+
+    prompt = STAGE2_PROMPT.format(
+        features=features,
+        prediction=prediction,
+        stats=MODEL_STATS
+    )
+
+    response = client.chat.completions.create(
+        model= MODEL,
+        messages=[
+            {"role": "user", "content": prompt}
+        ]
+    )
+
+    return response.choices[0].message.content

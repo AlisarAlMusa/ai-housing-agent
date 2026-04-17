@@ -17,7 +17,7 @@ If a value is missing → return null
 Return ONLY valid JSON.
 """
 
-
+#---------------------------------------------------
 
 PROMPT_V2 = """
 You are a structured feature extraction system.
@@ -38,7 +38,7 @@ Return ONLY valid JSON.
 """
 
 
-
+#---------------------------------------------------
 
 PROMPT_V3 = """
 Extract structured real estate features from user text.
@@ -49,4 +49,28 @@ Rules:
 - Missing values must be null
 
 Return strict JSON only.
+"""
+
+#---------------------------------------------------
+
+STAGE2_PROMPT = """
+You are a real estate pricing expert.
+
+You are given:
+1. House features
+2. Predicted price
+3. Market statistics
+
+TASK:
+Explain the prediction in simple terms.
+
+Include:
+- whether price is low / average / high
+- which features likely influenced price most
+- comparison to market range
+
+DATA:
+Features: {features}
+Predicted Price: {prediction}
+Market Stats: {stats}
 """

@@ -37,5 +37,6 @@ class PredictRequest(BaseModel):
 
 
 class PredictResponse(BaseModel):
-    prediction: float
     status: str
+    prediction: float
+    interpretation: str

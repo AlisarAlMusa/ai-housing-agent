@@ -2,6 +2,7 @@ from fastapi import APIRouter
 from app.services.llm_service import extract_features
 from app.services.ml_service import predict_price
 from app.schemas import ExtractionResponse, PredictResponse, PropertyFeatures
+from app.services.llm_service import interpret_prediction
 
 router = APIRouter()
 
@@ -35,9 +36,10 @@ def extract(user_text: str, version: str = "v1"):
 )
 
 # Use cases: 
-# "Looking for a house around 1500 sqft with 2 garages in a good neighborhood"
+# Looking for a house around 1500 sqft with 2 garages in a good neighborhood
 # A 2000 sqft house built in 2010 with 2 garages, basement finished area 600 sqft, lot size 9000 sqft, excellent quality basement and overall quality 8
-# "A well-maintained house built in 2005 with excellent basement quality (Ex) and 800 sqft finished basement area. The house has an overall quality of 8, living area of 1800 square feet, first floor size of 1200 sqft, lot size of 9000 sqft, 2 garage cars with 500 sqft garage area."
+# A well-maintained house built in 2005 with excellent basement quality (Ex) and 800 sqft finished basement area. The house has an overall quality of 8, living area of 1800 square feet, first floor size of 1200 sqft, lot size of 9000 sqft, 2 garage cars with 500 sqft garage area.
+
 @router.post("/predict", response_model=PredictResponse)
 def predict(features: PropertyFeatures):
 
@@ -46,9 +48,15 @@ def predict(features: PropertyFeatures):
 
         price = predict_price(features_dict)
 
+        explanation = interpret_prediction(
+            features= features_dict,
+            prediction= price
+        )
+
         return PredictResponse(
+            status="success",
             prediction=price,
-            status="success"
+            interpretation=explanation
         )
 
     except Exception as e:

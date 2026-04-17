@@ -104,6 +104,8 @@ if st.session_state.ready_to_predict:
             result = res.json()
 
             st.success(f"Predicted Price: ${result['prediction']:,.2f}")
+            st.subheader("AI Explanation")
+            st.write(result["interpretation"])
 
         else:
             st.error("Prediction failed")
