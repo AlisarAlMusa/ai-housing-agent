@@ -99,20 +99,18 @@ OpenRouter LLM
 Uvicorn
 
 # project structure 
-project/
-│
-├── app/
-│   ├── main.py
-│   ├── routers.py
-│   ├── schemas.py
-│   ├── config.py
-│   └── services/
-│       ├── llm_service.py
-│       └── ml_service.py
-│
-├── model/
-│   └── rf_model_pipeline.pkl
-│
-├── requirements.txt
-├── .gitignore
-└── README.md
+app/
+├── main.py
+├── routers.py
+├── schemas.py
+├── config.py
+└── services/
+    ├── llm_service.py
+    └── ml_service.py
+
+model/
+└── rf_model_pipeline.pkl
+
+requirements.txt
+.gitignore
+README.md

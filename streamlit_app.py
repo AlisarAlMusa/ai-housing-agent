@@ -1,13 +1,15 @@
 import streamlit as st
 import requests
 
-API_URL = "http://127.0.0.1:8001"
+API_URL = "http://127.0.0.1:8000"
 
 st.title("🏡 AI Real Estate Agent")
 
 # =========================
 # SESSION STATE (memory)
 # =========================
+
+# initialization of session state
 if "features" not in st.session_state:
     st.session_state.features = {}
 
@@ -26,10 +28,8 @@ if st.button("Process My Data"):
 
     res = requests.post(
         f"{API_URL}/extract",
-        params={"user_text": user_text}
+        json={"user_text": user_text}
     )
-    
-
 
     if res.status_code == 200:
         data = res.json()

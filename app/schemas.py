@@ -24,6 +24,10 @@ class PropertyFeatures(BaseModel):
     BsmtFinSF1: int = Field(..., description="Type 1 finished square feet")
 
 
+class ExtractionRequest(BaseModel):
+    user_text: str = Field(..., description="User's description of the property")
+
+
 class ExtractionResponse(BaseModel):
     status: str
     features: Dict

@@ -1,17 +1,17 @@
 from fastapi import APIRouter
 from app.services.llm_service import extract_features
 from app.services.ml_service import predict_price
-from app.schemas import ExtractionResponse, PredictResponse, PropertyFeatures
+from app.schemas import ExtractionRequest, ExtractionResponse, PredictResponse, PropertyFeatures
 from app.services.llm_service import interpret_prediction
 
 router = APIRouter()
 
 
 @router.post("/extract", response_model=ExtractionResponse)
-def extract(user_text: str, version: str = "v1"):
+def extract(request: ExtractionRequest, version: str = "v1"):
     print("hello1")
     try:
-        result = extract_features(user_text, version)
+        result = extract_features(request.user_text, version)
 
         missing = result["missing_fields"]
         is_complete = len(missing) == 0
