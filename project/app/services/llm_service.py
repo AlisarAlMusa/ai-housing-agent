@@ -29,6 +29,7 @@ def extract_features(user_text: str, version: str = "v1"):
     except Exception:
         raise ValueError("LLM returned invalid JSON")
 
+    print("LLM RAW OUTPUT:", content)
     missing_fields = [
         k for k, v in features.items() if v is None
     ]
