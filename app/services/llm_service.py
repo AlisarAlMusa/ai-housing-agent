@@ -4,7 +4,8 @@ from app.services.llm_client import client
 from app.prompts import PROMPT_V1, PROMPT_V2, PROMPT_V3, STAGE2_PROMPT
 from app.config import MODEL_STATS
 
-MODEL = "arcee-ai/trinity-large-preview:free"
+MODEL = "openrouter/elephant-alpha"
+# arcee-ai/trinity-large-preview:free (worked also)
 
 def extract_features(user_text: str, version: str = "v1"):
 
@@ -31,6 +32,10 @@ def extract_features(user_text: str, version: str = "v1"):
             "Could not connect to OpenRouter. Check your internet connection, DNS, VPN/firewall, or try again later."
         ) from exc
     except APIStatusError as exc:
+        if exc.status_code == 429:
+            raise ValueError(
+                "OpenRouter is rate-limiting requests right now. Please wait 30-60 seconds and try again."
+            ) from exc
         raise ValueError(f"OpenRouter request failed with status {exc.status_code}.") from exc
 
     content = response.choices[0].message.content
@@ -73,6 +78,10 @@ def interpret_prediction(features: dict, prediction: float):
             "Could not connect to OpenRouter. Check your internet connection, DNS, VPN/firewall, or try again later."
         ) from exc
     except APIStatusError as exc:
+        if exc.status_code == 429:
+            raise ValueError(
+                "OpenRouter is rate-limiting requests right now. Please wait 30-60 seconds and try again."
+            ) from exc
         raise ValueError(f"OpenRouter request failed with status {exc.status_code}.") from exc
 
     return response.choices[0].message.content
